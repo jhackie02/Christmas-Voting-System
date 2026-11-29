@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>How well do you know our school? | Cigu Elementary School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Balsamiq Sans', 'Noto Sans TC', cursive, sans-serif;
+      background-color: #0d3f24;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 183, 39, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(217, 38, 38, 0.2) 0%, transparent 42%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bulb-red { fill: #ff3b3b; animation: glowRed 2.2s infinite alternate; }
+    .bulb-gold { fill: #ffd23f; animation: glowGold 2.2s 0.7s infinite alternate; }
+    .bulb-green { fill: #3be87a; animation: glowGreen 2.2s 1.4s infinite alternate; }
+
+    @keyframes glowRed {
+      from { filter: drop-shadow(0 0 2px #ff3b3b); opacity: 0.85; }
+      to { filter: drop-shadow(0 0 8px #ff7b7b); opacity: 1; }
+    }
+    @keyframes glowGold {
+      from { filter: drop-shadow(0 0 2px #ffd23f); opacity: 0.85; }
+      to { filter: drop-shadow(0 0 8px #ffe98a); opacity: 1; }
+    }
+    @keyframes glowGreen {
+      from { filter: drop-shadow(0 0 2px #3be87a); opacity: 0.85; }
+      to { filter: drop-shadow(0 0 8px #8affb4); opacity: 1; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-24px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.15; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes bounceTree {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    .animate-tree {
+      animation: bounceTree 1.4s ease infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-900 overflow-x-hidden">
+
+  <!-- Decorative Snowflakes Container -->
+  <div id="snowflakesContainer" aria-hidden="true"></div>
+
+  <!-- Christmas String Lights Banner -->
+  <div class="w-full bg-gradient-to-b from-[#092b18] to-[#0d3f24] border-b-4 border-amber-400 pt-1.5 pb-1 relative z-10 overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-8 block" viewBox="0 0 1200 36" preserveAspectRatio="none">
+      <path d="M0,4 Q150,24 300,4 T600,4 T900,4 T1200,4" fill="none" stroke="#1e824c" stroke-width="3" />
+      <circle class="bulb-red" cx="75" cy="13" r="6" />
+      <circle class="bulb-gold" cx="150" cy="14" r="6" />
+      <circle class="bulb-green" cx="225" cy="13" r="6" />
+      <circle class="bulb-red" cx="375" cy="13" r="6" />
+      <circle class="bulb-gold" cx="450" cy="14" r="6" />
+      <circle class="bulb-green" cx="525" cy="13" r="6" />
+      <circle class="bulb-red" cx="675" cy="13" r="6" />
+      <circle class="bulb-gold" cx="750" cy="14" r="6" />
+      <circle class="bulb-green" cx="825" cy="13" r="6" />
+      <circle class="bulb-red" cx="975" cy="13" r="6" />
+      <circle class="bulb-gold" cx="1050" cy="14" r="6" />
+      <circle class="bulb-green" cx="1125" cy="13" r="6" />
+    </svg>
+  </div>
+
+  <!-- School Header -->
+  <header class="text-center pt-4 pb-2 px-4 relative z-10">
+    <div class="inline-flex flex-col items-center bg-white/95 border-4 border-amber-400 rounded-full px-6 py-2 shadow-xl">
+      <div class="text-lg sm:text-2xl font-bold text-red-600 leading-tight">
+        🎄 Cigu Elementary School 🎄
+      </div>
+      <div class="text-sm sm:text-lg font-bold text-green-800 leading-tight">
+        臺南市七股區七股國民小學
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] rounded-2xl px-4 py-3 font-bold text-center shadow-2xl border-3 transition-all"></div>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-5xl mx-auto px-3 sm:px-5 pt-2 pb-10 flex-1 relative z-10">
+
+    <!-- SCREEN 1: WELCOME & QUESTION SCREEN -->
+    <section id="screen-welcome" class="bg-[#FFFDF7] rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-10 text-center relative">
+      <span class="absolute top-3 left-4 text-2xl sm:text-3xl select-none" aria-hidden="true">🌟</span>
+      <span class="absolute top-3 right-4 text-2xl sm:text-3xl select-none" aria-hidden="true">🔔</span>
+
+      <div class="inline-block bg-red-600 text-white font-bold text-sm sm:text-base px-4 py-1.5 rounded-full shadow mb-4">
+        🎅 Christmas School Challenge • 聖誕節校園活動
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold text-red-600 leading-tight mb-2 drop-shadow-sm">
+        How well do you know our school?
+      </h1>
+      <h2 class="text-xl sm:text-3xl font-bold text-green-800 mb-6">
+        你有多了解我們的學校？
+      </h2>
+
+      <!-- Directions Box -->
+      <div class="bg-green-50 border-3 border-green-600 rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto mb-8 text-left sm:text-center shadow-inner">
+        <div class="flex items-center justify-center gap-2 text-green-800 font-bold text-lg sm:text-xl mb-2">
+          <span>📋</span>
+          <span>Directions / 活動說明</span>
+        </div>
+        <p class="text-lg sm:text-xl font-bold text-gray-800 leading-relaxed mb-3">
+          Look at the picture on the board and choose <span class="text-red-600 underline decoration-amber-400 decoration-4">1 school place</span> that matches.
+        </p>
+        <hr class="border-green-200 my-3" />
+        <p class="text-base sm:text-lg font-bold text-green-900 leading-relaxed">
+          請查看黑板上的圖片，並從下方選擇 <span class="text-red-600 font-bold">1 個</span> 符合的學校場所。
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="btn-start"
+        class="bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 active:translate-y-1 text-white text-2xl sm:text-3xl font-bold px-14 py-4 rounded-full border-4 border-amber-400 shadow-[0_6px_0_#991b1b] transition-all cursor-pointer"
+      >
+        START 🎄
+      </button>
+    </section>
+
+    <!-- SCREEN 2: SCHOOL PLACES SELECTION SCREEN -->
+    <section id="screen-selection" class="hidden bg-[#FFFDF7] rounded-3xl border-4 border-amber-400 shadow-2xl p-4 sm:p-7">
+      <!-- Sticky Top Progress & Order Bar -->
+      <div class="sticky top-2 z-20 bg-green-900 text-white rounded-2xl p-3.5 sm:p-4 mb-5 border-3 border-amber-400 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 class="text-lg sm:text-2xl font-bold text-amber-300 leading-tight">
+              Tap 1 place to vote
+            </h2>
+            <p class="text-xs sm:text-sm text-green-100 font-bold">
+              請點選 1 個學校場所進行投票
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="next-number-hint" class="bg-amber-400 text-green-950 px-3 py-1 rounded-full text-sm font-bold">
+              Pick 1 Place
+            </span>
+            <div class="bg-red-600 border-2 border-amber-300 px-4 py-1 rounded-2xl text-center">
+              <span class="text-[11px] uppercase block text-amber-200 font-bold">Selected 已選</span>
+              <span id="selection-counter" class="text-lg sm:text-2xl font-bold text-white">0 / 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-green-950 rounded-full h-3 overflow-hidden border border-green-700">
+          <div id="selection-progress-bar" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Always-Visible Selected Place Tracker -->
+      <div class="bg-green-50 border-2 border-green-600 rounded-2xl p-3 mb-5">
+        <div class="text-sm font-bold text-green-900 mb-1.5">
+          Your Selected Place • 目前選擇的場所：
+        </div>
+        <div id="selected-order-chips" class="flex flex-wrap gap-1.5 min-h-[30px] items-center">
+          <span class="text-gray-500 text-sm italic">Tap a place card below to select 1 place... (請點選下方場所卡片選擇 1 個場所)</span>
+        </div>
+      </div>
+
+      <!-- Responsive Grid of 14 School Places -->
+      <div id="places-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-6"></div>
+
+      <!-- RESET & NEXT Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <button
+          type="button"
+          id="btn-reset"
+          class="bg-white hover:bg-red-50 active:translate-y-1 text-red-600 border-3 border-red-600 text-lg sm:text-xl font-bold px-8 py-3.5 rounded-full shadow-[0_4px_0_#dc2626] transition-all cursor-pointer"
+        >
+          🔄 RESET 重設
+        </button>
+        <button
+          type="button"
+          id="btn-next"
+          class="bg-gradient-to-b from-green-600 to-green-800 hover:from-green-500 hover:to-green-700 active:translate-y-1 text-white border-3 border-amber-400 text-lg sm:text-2xl font-bold px-10 py-3.5 rounded-full shadow-[0_5px_0_#064e3b] transition-all cursor-pointer"
+        >
+          NEXT 下一步 ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STUDENT INFORMATION FORM -->
+    <section id="screen-form" class="hidden bg-[#FFFDF7] rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-9 max-w-2xl mx-auto">
+      <button
+        type="button"
+        id="btn-back-to-selection"
+        class="text-green-800 font-bold underline text-base mb-4 inline-block cursor-pointer"
+      >
+        ← Back to School Places (返回修改順序)
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="inline-block bg-green-100 text-green-800 font-bold text-sm px-4 py-1 rounded-full border-2 border-green-300 mb-2">
+          ✅ 1 Place Selected! 已選擇 1 個場所！
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-red-700 mb-1">
+          Almost Done! 🎄
+        </h2>
+        <p class="text-base sm:text-lg font-bold text-green-800">
+          Please enter your information before submitting your vote.<br />
+          請填寫你的基本資料以完成投票。
+        </p>
+      </div>
+
+      <form id="student-form" class="space-y-4" novalidate>
+        <div>
+          <label for="input-english-name" class="block text-lg font-bold text-gray-800 mb-1">
+            English Name <span class="text-green-700 text-base">英文名字 *</span>
+          </label>
+          <input
+            type="text"
+            id="input-english-name"
+            placeholder="e.g. John"
+            autocomplete="off"
+            required
+            class="w-full text-lg sm:text-xl font-bold px-4 py-3 rounded-2xl border-3 border-gray-300 focus:border-green-700 focus:outline-none bg-white"
+          />
+        </div>
+
+        <div>
+          <label for="input-chinese-name" class="block text-lg font-bold text-gray-800 mb-1">
+            Chinese Name <span class="text-green-700 text-base">中文姓名 *</span>
+          </label>
+          <input
+            type="text"
+            id="input-chinese-name"
+            placeholder="例如：王小明"
+            autocomplete="off"
+            required
+            class="w-full text-lg sm:text-xl font-bold px-4 py-3 rounded-2xl border-3 border-gray-300 focus:border-green-700 focus:outline-none bg-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-class" class="block text-lg font-bold text-gray-800 mb-1">
+              Class <span class="text-green-700 text-base">班級 *</span>
+            </label>
+            <select
+              id="input-class"
+              required
+              class="w-full text-lg sm:text-xl font-bold px-4 py-3 rounded-2xl border-3 border-gray-300 focus:border-green-700 focus:outline-none bg-white"
+            >
+              <option value="">-- Select Class --</option>
+              <option value="1A">1A</option>
+              <option value="2A">2A</option>
+              <option value="3A">3A</option>
+              <option value="4A">4A</option>
+              <option value="5A">5A</option>
+              <option value="6A">6A</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-student-number" class="block text-lg font-bold text-gray-800 mb-1">
+              Student Number <span class="text-green-700 text-base">座號 (1–30) *</span>
+            </label>
+            <input
+              type="number"
+              id="input-student-number"
+              min="1"
+              max="30"
+              inputmode="numeric"
+              placeholder="1 - 30"
+              required
+              class="w-full text-lg sm:text-xl font-bold px-4 py-3 rounded-2xl border-3 border-gray-300 focus:border-green-700 focus:outline-none bg-white"
+            />
+          </div>
+        </div>
+
+        <!-- Pre-submission Selection Summary (Cleared immediately upon submit) -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+          <div class="text-sm font-bold text-amber-900 mb-2">
+            Your Selected Place • 你的選擇確認：
+          </div>
+          <ol id="form-ranking-preview" class="text-sm font-bold text-gray-800"></ol>
+        </div>
+
+        <button
+          type="submit"
+          id="btn-submit"
+          class="w-full bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 active:translate-y-1 disabled:opacity-60 text-white text-2xl sm:text-3xl font-bold py-4 rounded-full border-4 border-amber-400 shadow-[0_6px_0_#991b1b] transition-all cursor-pointer mt-2"
+        >
+          🎁 SUBMIT 送出答案
+        </button>
+      </form>
+    </section>
+
+    <!-- SCREEN 4: SUCCESS / THANK YOU SCREEN -->
+    <section id="screen-success" class="hidden bg-[#FFFDF7] rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-10 text-center relative max-w-2xl mx-auto">
+      <span class="absolute top-3 left-4 text-2xl sm:text-3xl select-none" aria-hidden="true">❄️</span>
+      <span class="absolute top-3 right-4 text-2xl sm:text-3xl select-none" aria-hidden="true">⭐</span>
+
+      <div class="text-6xl sm:text-7xl inline-block animate-tree mb-3" aria-hidden="true">🎄</div>
+
+      <h2 class="text-3xl sm:text-4xl font-bold text-red-600 mb-1">
+        Thank you for participating!
+      </h2>
+      <h3 class="text-xl sm:text-2xl font-bold text-green-800 mb-5">
+        謝謝你的參與！
+      </h3>
+
+      <div class="bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 sm:p-5 text-lg sm:text-xl font-bold text-gray-900 mb-5 shadow-inner">
+        🎅 Your vote has been successfully submitted. Merry Christmas! 🎁
+      </div>
+
+      <div id="success-receipt" class="bg-green-50 border-2 border-green-300 rounded-2xl p-5 text-center text-base sm:text-lg font-bold text-green-950 mb-6"></div>
+
+      <button
+        type="button"
+        id="btn-new-student"
+        class="bg-white hover:bg-red-50 text-red-600 border-3 border-red-600 font-bold text-lg px-7 py-3 rounded-full shadow cursor-pointer"
+      >
+        Start New Student Vote (下一位同學作答)
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 px-4 text-white/75 text-xs sm:text-sm relative z-10">
+    <div>Cigu Elementary School • 臺南市七股區七股國民小學</div>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 bg-green-950/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-3xl p-8 text-center max-w-xs w-full shadow-2xl">
+      <div class="w-12 h-12 border-4 border-red-200 border-t-red-600 rounded-full animate-spin mx-auto mb-3"></div>
+      <div class="text-xl font-bold text-red-700">Submitting Vote...</div>
+      <div class="text-base font-bold text-green-800 mt-1">傳送資料中，請稍候 🎄</div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ==========================================================================
+     * 1. GOOGLE APPS SCRIPT & ANSWER KEY CONFIGURATION
+     * ==========================================================================
+     */
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylslKBFjZcS3V8swMN1lZhY95o2wjOrC_DM7lChDZwPETKRmrFbbSLhQaMjncqyY3A/exec";
+
+    // Built-in Answer Key (Edit these 10 English place names to match board pictures #1 to #10)
+    // Available place names:
+    // "Teachers' Office", "Health Center", "Field", "Playground", "Activity Center",
+    // "Library", "English Classroom", "Computer Classroom", "Music Classroom",
+    // "North Garden", "South Garden", "Vegetable Garden", "Audio-Visual Classroom", "Principal's Office"
+    const ANSWER_KEY = [
+      "Library",
+    ];
+
+    /**
+     * ==========================================================================
+     * 2. SCHOOL PLACES DATA (14 PLACES, STUDENT CHOOSE 1)
+     * ==========================================================================
+     */
+    const SCHOOL_PLACES = [
+      { id: 1,  en: "Teachers' Office",        zh: "教師辦公室", icon: "👩‍🏫" },
+      { id: 2,  en: "Health Center",           zh: "健康中心",   icon: "🏥" },
+      { id: 3,  en: "Field",                   zh: "操場",       icon: "🏃" },
+      { id: 4,  en: "Playground",              zh: "遊樂場",     icon: "🛝" },
+      { id: 5,  en: "Activity Center",         zh: "活動中心",   icon: "🏟️" },
+      { id: 6,  en: "Library",                 zh: "圖書館",     icon: "📚" },
+      { id: 7,  en: "English Classroom",       zh: "英語教室",   icon: "🔤" },
+      { id: 8,  en: "Computer Classroom",      zh: "電腦教室",   icon: "💻" },
+      { id: 9,  en: "Music Classroom",         zh: "音樂教室",   icon: "🎵" },
+      { id: 10, en: "North Garden",            zh: "北花園",     icon: "🌻" },
+      { id: 11, en: "South Garden",            zh: "南花園",     icon: "🌺" },
+      { id: 12, en: "Vegetable Garden",        zh: "菜園",       icon: "🥬" },
+      { id: 13, en: "Audio-Visual Classroom",  zh: "視聽教室",   icon: "🎬" },
+      { id: 14, en: "Principal's Office",      zh: "校長室",     icon: "🏫" }
+    ];
+
+    const REQUIRED_SELECTIONS = 1;
+
+    // Application State
+    let selectedOrder = [];
+    let isSubmitting = false;
+    let toastTimer = null;
+
+    // DOM References
+    const screenWelcome = document.getElementById("screen-welcome");
+    const screenSelection = document.getElementById("screen-selection");
+    const screenForm = document.getElementById("screen-form");
+    const screenSuccess = document.getElementById("screen-success");
+
+    const placesGrid = document.getElementById("places-grid");
+    const selectionCounter = document.getElementById("selection-counter");
+    const selectionProgressBar = document.getElementById("selection-progress-bar");
+    const nextNumberHint = document.getElementById("next-number-hint");
+    const selectedOrderChips = document.getElementById("selected-order-chips");
+    const toastBanner = document.getElementById("toastBanner");
+    const loadingOverlay = document.getElementById("loading-overlay");
+
+    // Check if Google Apps Script URL is configured
+    function isLiveGoogleSheetsConfigured() {
+      return typeof GOOGLE_SCRIPT_URL === "string" && GOOGLE_SCRIPT_URL.trim().startsWith("https://")
+      ;
+    }
+
+    // Format Timestamp as M/D/YYYY, H:MMAM/PM (e.g., 11/27/2026, 3:40PM)
+    function formatTimestamp(date = new Date()) {
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      const year = date.getFullYear();
+      let hours = date.getHours();
+      const minutes = date.getMinutes();
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const paddedMinutes = minutes < 10 ? `0${minutes}` : `${minutes}`;
+      return `${month}/${day}/${year}, ${hours}:${paddedMinutes}${ampm}`;
+    }
+
+    // Show Friendly Toast Message (Never uses alert())
+    function showToast(message, type = "info") {
+      clearTimeout(toastTimer);
+      toastBanner.textContent = message;
+      toastBanner.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] rounded-2xl px-4 py-3 font-bold text-center shadow-2xl border-3 transition-all";
+
+      if (type === "error") {
+        toastBanner.classList.add("bg-red-100", "border-red-600", "text-red-900");
+      } else if (type === "warning") {
+        toastBanner.classList.add("bg-amber-100", "border-amber-500", "text-amber-950");
+      } else {
+        toastBanner.classList.add("bg-green-100", "border-green-600", "text-green-950");
+      }
+
+      toastBanner.classList.remove("hidden");
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Screen Navigation
+    function showScreen(screenName) {
+      [screenWelcome, screenSelection, screenForm, screenSuccess].forEach((sec) => {
+        sec.classList.add("hidden");
+      });
+
+      if (screenName === "welcome") screenWelcome.classList.remove("hidden");
+      if (screenName === "selection") screenSelection.classList.remove("hidden");
+      if (screenName === "form") screenForm.classList.remove("hidden");
+      if (screenName === "success") screenSuccess.classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+     // Render School Place Cards Grid (Single-choice)
+      function renderPlacesGrid() {
+        placesGrid.innerHTML = "";
+
+        SCHOOL_PLACES.forEach((place) => {
+          const isSelected = selectedOrder[0] === place.id;
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = isSelected
+            ? "relative bg-gradient-to-b from-amber-50 to-amber-100 border-4 border-red-600 rounded-2xl p-4 pt-5 text-center shadow-[0_5px_0_#991b1b] transition-all cursor-pointer flex flex-col items-center justify-center min-h-[115px]"
+            : "relative bg-white hover:border-amber-400 border-3 border-gray-200 rounded-2xl p-4 pt-5 text-center shadow-md transition-all cursor-pointer flex flex-col items-center justify-center min-h-[115px]";
+
+          card.innerHTML = `
+            ${isSelected ? `<span class="animate-pop absolute -top-3 -right-2.5 px-2.5 h-8 rounded-full bg-red-600 text-white border-3 border-amber-400 text-sm font-bold flex items-center justify-center shadow-lg">✓</span>` : ""}
+            <span class="text-2xl mb-1" aria-hidden="true">${place.icon}</span>
+            <span class="text-base sm:text-lg font-bold ${isSelected ? "text-red-800" : "text-gray-900"} leading-tight mb-1">${place.en}</span>
+            <span class="text-sm sm:text-base font-bold text-green-700 leading-tight">${place.zh}</span>
+          `;
+
+          card.addEventListener("click", () => handlePlaceClick(place));
+          placesGrid.appendChild(card);
+        });
+
+        updateSelectionStatusUI();
+      }
+
+      function handlePlaceClick(place) {
+        if (selectedOrder.length === 1 && selectedOrder[0] === place.id) {
+          selectedOrder = [];
+        } else {
+          selectedOrder = [place.id];
+        }
+        renderPlacesGrid();
+      }
+
+      function updateSelectionStatusUI() {
+        const count = selectedOrder.length;
+        const pct = count === REQUIRED_SELECTIONS ? 100 : 0;
+
+        selectionCounter.textContent = `${count} / ${REQUIRED_SELECTIONS}`;
+        selectionProgressBar.style.width = `${pct}%`;
+
+        if (count === 0) {
+          nextNumberHint.textContent = "Pick 1 Place";
+          nextNumberHint.className = "bg-amber-400 text-green-950 px-3 py-1 rounded-full text-sm font-bold";
+          selectedOrderChips.innerHTML = `<span class="text-gray-500 text-sm italic">Tap a place card below to select 1 place... (請點選下方場所卡片選擇 1 個場所)</span>`;
+        } else {
+          nextNumberHint.textContent = "Ready! 已選好！";
+          nextNumberHint.className = "bg-green-400 text-green-950 px-3 py-1 rounded-full text-sm font-bold";
+          const p = SCHOOL_PLACES.find((item) => item.id === selectedOrder[0]);
+          selectedOrderChips.innerHTML = `<span class="animate-pop inline-flex items-center gap-1.5 bg-white border-2 border-red-600 rounded-full px-3 py-1 text-xs sm:text-sm font-bold text-gray-900">
+            <span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center">✓</span>
+            ${p.en} (${p.zh})
+          </span>`;
+        }
+      }
+
+      function proceedToStudentForm() {
+        if (selectedOrder.length !== REQUIRED_SELECTIONS) {
+          showToast(
+            "Please select 1 place first! (請先選擇 1 個場所)",
+            "warning"
+          );
+          return;
+        }
+
+        const p = SCHOOL_PLACES.find((item) => item.id === selectedOrder[0]);
+        const previewList = document.getElementById("form-ranking-preview");
+        previewList.innerHTML = `<li class="bg-white rounded-xl px-3 py-2 border border-amber-200">
+          <span class="text-red-600 font-bold">Selected:</span> ${p.en} <span class="text-green-700 text-xs">(${p.zh})</span>
+        </li>`;
+
+        showScreen("form");
+      }
+
+    // Send Voting Data to Google Sheets Web App
+    async function submitToGoogleSheets(payload) {
+      if (!isLiveGoogleSheetsConfigured()) {
+        return { mode: "demo", success: true, score: payload.correctAnswers };
+      }
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (data.status !== "success") {
+        throw new Error(data.message || "Google Sheets did not confirm receipt.");
+      }
+
+      const confirmedScore = typeof data.score === "number" ? data.score : payload.correctAnswers;
+      return { mode: "live", success: true, score: confirmedScore };
+    }
+
+    // Calculate score (1 if chosen place matches ANSWER_KEY[0], otherwise 0)
+    function calculateScore(studentRanking) {
+      if (!Array.isArray(ANSWER_KEY) || ANSWER_KEY.length === 0 || !Array.isArray(studentRanking) || studentRanking.length === 0) {
+        return 0;
+      }
+      return studentRanking[0] === ANSWER_KEY[0] ? 1 : 0;
+    }
+
+    // Student Form Submission Handler
+    document.getElementById("student-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const englishName = document.getElementById("input-english-name").value.trim();
+      const chineseName = document.getElementById("input-chinese-name").value.trim();
+      const studentClass = document.getElementById("input-class").value;
+      const studentNumberRaw = document.getElementById("input-student-number").value.trim();
+      const studentNumber = Number(studentNumberRaw);
+
+      // 1. Validate all 10 school places are ranked
+      if (selectedOrder.length !== REQUIRED_SELECTIONS) {
+        showToast(`Please rank all ${REQUIRED_SELECTIONS} school places first!`, "error");
+        showScreen("selection");
+        return;
+      }
+
+      // 2. Validate student information fields
+      if (!englishName) {
+        showToast("Please enter your English Name! (請輸入英文名字)", "error");
+        return;
+      }
+      if (!chineseName) {
+        showToast("Please enter your Chinese Name! (請輸入中文姓名)", "error");
+        return;
+      }
+      if (!studentClass) {
+        showToast("Please select your Class! (請選擇班級)", "error");
+        return;
+      }
+      if (!studentNumberRaw || !Number.isInteger(studentNumber) || studentNumber < 1 || studentNumber > 30) {
+        showToast("Please enter a Student Number between 1 and 30! (請輸入 1–30 的座號)", "error");
+        return;
+      }
+
+      // 3. Build structured voting payload & calculate score
+      const rankedPlaces = selectedOrder.map((id) => {
+        const placeObj = SCHOOL_PLACES.find((p) => p.id === id);
+        return placeObj ? placeObj.en : "";
+      });
+
+      const correctCount = calculateScore(rankedPlaces);
+      const formattedTimestamp = formatTimestamp(new Date());
+      const numberedAnswersText = rankedPlaces
+        .map((place, idx) => `${idx + 1}. ${place}`)
+        .join(", ");
+
+      const submissionData = {
+        timestamp: formattedTimestamp,
+        englishName,
+        chineseName,
+        class: studentClass,
+        studentNumber,
+        correctAnswers: correctCount,
+        answersList: numberedAnswersText,
+        totalQuestions: REQUIRED_SELECTIONS,
+        ranking: rankedPlaces
+      };
+
+      isSubmitting = true;
+      const submitBtn = document.getElementById("btn-submit");
+      submitBtn.disabled = true;
+      loadingOverlay.classList.remove("hidden");
+      loadingOverlay.classList.add("flex");
+
+      try {
+        const result = await submitToGoogleSheets(submissionData);
+        const finalScore = typeof result.score === "number" ? result.score : correctCount;
+
+        // Clear student's selected order & form immediately so they cannot view their answers after submission
+        selectedOrder = [];
+        document.getElementById("student-form").reset();
+        document.getElementById("form-ranking-preview").innerHTML = "";
+
+        // Show ONLY student info and total correct score (no answers, no right/wrong breakdown)
+        document.getElementById("success-receipt").innerHTML = `
+          <div class="text-base sm:text-lg text-gray-800 mb-3">
+            ${escapeHtml(englishName)} (${escapeHtml(chineseName)}) • Class ${escapeHtml(studentClass)} No. ${studentNumber}
+          </div>
+          <div class="bg-white border-3 border-amber-400 rounded-2xl py-4 px-5 inline-block shadow-sm">
+            <div class="text-sm uppercase tracking-wider text-green-800 mb-1">Your Score • 答對題數</div>
+            <div class="text-4xl sm:text-5xl font-bold text-red-600">
+              ${finalScore} <span class="text-2xl sm:text-3xl text-gray-500">/ ${REQUIRED_SELECTIONS}</span>
+            </div>
+            <div class="text-sm sm:text-base text-green-800 mt-1">
+              You got <strong>${finalScore}</strong> correct answer${finalScore === 1 ? "" : "s"}! (答對 ${finalScore} 題)
+            </div>
+          </div>
+          <div class="text-xs text-gray-500 mt-3">
+            🕒 ${escapeHtml(formattedTimestamp)} • ${result.mode === "live" ? "✅ Saved to Google Sheet" : "⚠️ Local Demo Mode"}
+          </div>
+        `;
+
+        showScreen("success");
+      } catch (err) {
+        console.error(err);
+        showToast("Network error! Please check internet connection and try again. (網路連線失敗，請再試一次)", "error");
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        loadingOverlay.classList.add("hidden");
+        loadingOverlay.classList.remove("flex");
+      }
+    });
+
+    // Event Listeners for Student Navigation
+    document.getElementById("btn-start").addEventListener("click", () => {
+      renderPlacesGrid();
+      showScreen("selection");
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      selectedOrder = [];
+      renderPlacesGrid();
+      showToast("Selection cleared! Pick 1 place. (已清除，請選擇 1 個場所)", "info");
+    });
+
+    document.getElementById("btn-next").addEventListener("click", proceedToStudentForm);
+
+    document.getElementById("btn-back-to-selection").addEventListener("click", () => {
+      showScreen("selection");
+    });
+
+    document.getElementById("btn-new-student").addEventListener("click", () => {
+      selectedOrder = [];
+      document.getElementById("student-form").reset();
+      renderPlacesGrid();
+      showScreen("welcome");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Create Snowflakes
+    function createSnowflakes() {
+      const container = document.getElementById("snowflakesContainer");
+      const chars = ["❄", "❅", "❆", "✦"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "snowflake";
+        el.textContent = chars[i % chars.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.animationDuration = `${7 + Math.random() * 8}s`;
+        el.style.animationDelay = `${Math.random() * 5}s`;
+        el.style.fontSize = `${0.85 + Math.random() * 0.75}rem`;
+        container.appendChild(el);
+      }
+    }
+
+    // Initialize Application
+    createSnowflakes();
+    renderPlacesGrid();
+  </script>
+</body>
+</html>
