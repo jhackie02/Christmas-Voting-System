@@ -254,20 +254,7 @@
           />
         </div>
 
-        <div>
-          <label for="input-chinese-name" class="block text-lg font-bold text-gray-800 mb-1">
-            Chinese Name <span class="text-green-700 text-base">中文姓名 *</span>
-          </label>
-          <input
-            type="text"
-            id="input-chinese-name"
-            placeholder="例如：王小明"
-            autocomplete="off"
-            required
-            class="w-full text-lg sm:text-xl font-bold px-4 py-3 rounded-2xl border-3 border-gray-300 focus:border-green-700 focus:outline-none bg-white"
-          />
-        </div>
-
+       
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="input-class" class="block text-lg font-bold text-gray-800 mb-1">
@@ -638,7 +625,6 @@
       if (isSubmitting) return;
 
       const englishName = document.getElementById("input-english-name").value.trim();
-      const chineseName = document.getElementById("input-chinese-name").value.trim();
       const studentClass = document.getElementById("input-class").value;
       const studentNumberRaw = document.getElementById("input-student-number").value.trim();
       const studentNumber = Number(studentNumberRaw);
@@ -653,10 +639,6 @@
       // 2. Validate student information fields
       if (!englishName) {
         showToast("Please enter your English Name! (請輸入英文名字)", "error");
-        return;
-      }
-      if (!chineseName) {
-        showToast("Please enter your Chinese Name! (請輸入中文姓名)", "error");
         return;
       }
       if (!studentClass) {
@@ -683,7 +665,6 @@
       const submissionData = {
         timestamp: formattedTimestamp,
         englishName,
-        chineseName,
         class: studentClass,
         studentNumber,
         correctAnswers: correctCount,
@@ -710,7 +691,7 @@
         // Show ONLY student info and total correct score (no answers, no right/wrong breakdown)
         document.getElementById("success-receipt").innerHTML = `
           <div class="text-base sm:text-lg text-gray-800 mb-3">
-            ${escapeHtml(englishName)} (${escapeHtml(chineseName)}) • Class ${escapeHtml(studentClass)} No. ${studentNumber}
+            ${escapeHtml(englishName)} • Class ${escapeHtml(studentClass)} No. ${studentNumber}
           </div>
           <div class="bg-white border-3 border-amber-400 rounded-2xl py-4 px-5 inline-block shadow-sm">
             <div class="text-sm uppercase tracking-wider text-green-800 mb-1">Your Score • 答對題數</div>
